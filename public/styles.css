@@ -14,3 +14,24 @@ figure{position:relative;right:auto;width:84%;max-width:490px;aspect-ratio:.9;ju
 @media(max-width:760px){header{height:68px}.hero{display:flex;flex-direction:column;align-items:stretch;padding:40px 0 48px;gap:32px}h1{font-size:19vw}.role{margin-top:20px}.pitch{margin:14px 0 20px}.actions{gap:20px}.actions a:first-child{padding:13px 19px}figure{width:86%;margin:auto;max-width:380px;aspect-ratio:1.04}.frame img{object-position:center 15%}.bio{padding:52px 0}.links{gap:16px}.links a,.copy{font-size:15px}.copy{margin-left:0}.flow{gap:6px}.skills div{grid-template-columns:80px 1fr}.bio p{font-size:18px}}
 summary .meta{white-space:nowrap}.bio a{display:inline}.source{text-underline-offset:4px}.desc .source{line-height:1.6}.bio article .source{line-height:1.65}
 @media(max-width:950px){summary .meta{white-space:normal}.desc .flow{flex-wrap:wrap}}
+
+
+.art{position:relative;width:100%;max-width:610px;aspect-ratio:1.02;justify-self:end;isolation:isolate}
+.art figure{position:absolute;max-width:none;margin:0}
+.art .portrait{top:0;right:0;width:75%;aspect-ratio:.86}
+.art .frame{background:#deded9;border-radius:50% 50% 3px 3px / 43% 43% 3px 3px}
+.art .frame img{filter:grayscale(1) contrast(1.09);object-position:center 22%}
+.art .portrait-mark{width:23%;bottom:6%;left:auto;right:-4%;transform:rotate(10deg)}
+.art .portrait-mark:hover{transform:rotate(-10deg)}
+.art .sculpture{left:-4%;bottom:0;width:56%;aspect-ratio:1.04;z-index:2}
+.sculpture canvas{position:absolute;inset:0;display:block}
+.art .spin{top:100%;bottom:auto;left:50%;right:auto;transform:translate(-50%,-18%);padding:7px 12px;white-space:nowrap}
+@media(max-width:760px){
+.hero{display:grid;grid-template-columns:1fr;gap:25px;padding:32px 0 58px}
+.intro{display:contents}
+.hero h1{grid-row:1;font-size:18.6vw}
+.hero .role{grid-row:2;margin-top:-7px}
+.art{grid-row:3;justify-self:center;width:94%;max-width:410px;margin-bottom:28px}
+.hero .pitch{grid-row:4;margin:0;max-width:46ch}
+.hero .actions{grid-row:5}
+}
