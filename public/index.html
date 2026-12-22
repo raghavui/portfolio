@@ -5,7 +5,17 @@
 <title>Raghav Verma — Java Backend Developer</title>
 <meta name="description" content="Java and Spring Boot projects by Raghav Verma, a computer science student in Lucknow, India.">
 <link rel="stylesheet" href="styles.css">
-<header id="top"><a class="logo" href="#top" aria-label="Raghav Verma home">RV<i>.</i></a><div class="loc"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor"><circle cx="10" cy="10" r="9"/><ellipse cx="10" cy="10" rx="4" ry="9"/><path d="M1 10H19"/></svg>Lucknow, India <time></time></div><nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<link rel="stylesheet" href="island.css">
+<body>
+<div id="island" hidden>
+<div id="map"></div>
+<div class="mast"><div><strong>Raghav Verma<span>.</span></strong><div>Java Backend Developer</div></div><a class="mode" href="#classic">Classic mode</a></div>
+<div id="places"></div>
+<div class="dock"><button id="homeCar" aria-label="Reset car" title="Reset car">↺</button><span id="tip">Drive with WASD or arrow keys · Select a landmark</span><button id="visit" hidden></button><button id="directory">Index</button><a href="#contact">Contact</a></div>
+<div id="pad" aria-label="Driving controls"><button data-key="w" aria-label="Drive up">▲</button><button data-key="a" aria-label="Drive left">◀</button><button data-key="s" aria-label="Drive down">▼</button><button data-key="d" aria-label="Drive right">▶</button></div>
+<dialog id="panel" aria-labelledby="placeTitle"><form method="dialog"><button aria-label="Close">×</button></form><div id="info"></div></dialog>
+</div>
+<div id="classic"><header id="top"><a class="logo" href="#top" aria-label="Raghav Verma home">RV<i>.</i></a><div class="loc"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor"><circle cx="10" cy="10" r="9"/><ellipse cx="10" cy="10" rx="4" ry="9"/><path d="M1 10H19"/></svg>Lucknow, India <time></time></div><nav><a class="mode" href="#world">3D mode</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
 <main>
 <section class="hero"><div class="intro"><h1>Raghav<br><em>Verma</em><span>.</span></h1><p class="role">Java Backend Developer</p><p class="pitch">I build APIs with Spring Boot and design SQL databases. Recently, I’ve been working on how to keep a bank transfer from going through twice.</p><div class="actions"><a href="#work">Explore my work</a><a href="#contact">Get in touch</a></div></div>
 <div class="art"><figure class="portrait"><div class="frame"><img alt="Raghav Verma wearing glasses and a suit" width="413" height="531" src="raghav.jpeg"></div>
@@ -26,5 +36,5 @@
 </main>
 <section class="contact" id="contact"><div class="inner"><h2>Get in touch</h2><a class="email" href="mailto:vermaraghav342@gmail.com">vermaraghav342@gmail.com</a><div class="links"><a href="https://linkedin.com/in/raghav-verma-43b617287">LinkedIn</a><a href="https://github.com/raghavui">GitHub</a><a href="https://leetcode.com/u/Raghav_z/">LeetCode</a><button class="copy" aria-live="polite">Copy email</button></div></div></section>
 <footer>Raghav Verma<a href="#top">Back to top</a></footer>
-<script src="script.js"></script>
-</html>
+</div><script src="script.js"></script>
+<script src="island.js"></script></body></html>
