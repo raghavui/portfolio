@@ -74,3 +74,14 @@ html{background:#110f1b}
 @media(max-width:540px){#classic nav a[href="#about"],#classic .mode svg{display:none}#classic .logo{font-size:26px}#classic nav{gap:10px}#classic .email{font-size:6vw}}
 @media(max-width:365px){#classic nav{display:none}.filters button{padding:8px 10px}#classic .actions a{padding:12px 10px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sky .glow{display:none}#classic details[open] .desc{animation:none}#classic *{transition:none!important}}
+
+/* Compact circular portrait and interactive sculpture */
+#classic .art{max-width:470px;justify-self:center;aspect-ratio:1.13}
+#classic .art .portrait{top:2%;right:6%;width:57%;aspect-ratio:1}
+#classic .art .frame{border-radius:50%;box-shadow:0 0 0 7px #ffffff13,0 0 0 8px #ffffff42}
+#classic .art .frame img{object-position:center 20%;transform:scale(1.09);transform-origin:50% 20%}
+#classic .art .portrait-mark{width:26%;bottom:3%;right:0}
+#classic .art .sculpture{left:0;width:57%;bottom:1%}
+@media(max-width:760px){
+ #classic .art{max-width:270px;width:90%;margin:0 auto 30px}
+}
