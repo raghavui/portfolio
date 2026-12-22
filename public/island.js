@@ -24,7 +24,7 @@ function fallback(){
  location.replace('#classic');
 }
 function route(){
- let hash=location.hash,active=!failed&&(!hash||hash==='#world');
+ let hash=location.hash,active=!failed&&hash==='#world';
  if(panel.open)panel.close();keys.clear();running=active;world.hidden=!active;classic.hidden=active;
  if(!active){requestAnimationFrame(()=>document.getElementById(hash.slice(1))?.scrollIntoView({behavior:'instant'}));return}
  if(engine){engine.resize();engine.start();return}
