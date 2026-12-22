@@ -31,6 +31,20 @@
  function track(){progress.style.transform='scaleX('+Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')'}
  addEventListener('scroll',track,{passive:true});new ResizeObserver(track).observe(page);
  if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
-  const sky=$('.sky');page.addEventListener('pointermove',e=>{sky.style.setProperty('--x',e.clientX+'px');sky.style.setProperty('--y',e.clientY+'px')});
+  const glow=document.createElement('div');
+  glow.className='glow';
+  glow.style.transform='translate3d(65vw,30vh,0)';
+  $('.sky').append(glow);
+  let x,y,pending=false;
+  page.addEventListener('pointermove',e=>{
+   if(e.buttons)return;
+   x=e.clientX;y=e.clientY;
+   if(pending)return;
+   pending=true;
+   requestAnimationFrame(()=>{
+    pending=false;
+    glow.style.transform='translate3d('+x+'px,'+y+'px,0)';
+   });
+  },{passive:true});
  }
 })();

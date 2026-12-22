@@ -24,9 +24,10 @@ function fallback(){
  location.replace('#classic');
 }
 function route(){
+ const returning=classic.hidden;
  let hash=location.hash,active=!failed&&hash==='#world';
  if(panel.open)panel.close();keys.clear();running=active;world.hidden=!active;classic.hidden=active;
- if(!active){requestAnimationFrame(()=>document.getElementById(hash.slice(1))?.scrollIntoView({behavior:'instant'}));return}
+ if(!active){if(returning)requestAnimationFrame(()=>document.getElementById(hash.slice(1))?.scrollIntoView({behavior:'instant'}));return}
  if(engine){engine.resize();engine.start();return}
  if(loading)return;loading=true;
  const s=document.createElement('script');s.src='three.min.js';s.onerror=fallback;
@@ -37,14 +38,14 @@ addEventListener('hashchange',route);route();
 function build(){
  const T=THREE,scene=new T.Scene(),cam=new T.OrthographicCamera(-20,20,15,-15,.1,180);
  const render=new T.WebGLRenderer({antialias:true,alpha:false});
- render.setPixelRatio(Math.min(devicePixelRatio,1.7));map.append(render.domElement);
+ render.setPixelRatio(Math.min(devicePixelRatio,1.4));map.append(render.domElement);
  render.domElement.addEventListener('webglcontextlost',fallback);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  scene.background=new T.Color(0x9ddbdd);
  scene.add(new T.HemisphereLight(0xfff9ed,0xa5bcbc,2.05));
  const sun=new T.DirectionalLight(0xffecd1,2.15);sun.position.set(-15,24,12);scene.add(sun);
- render.shadowMap.enabled=true;render.shadowMap.type=T.PCFSoftShadowMap;sun.castShadow=true;
- Object.assign(sun.shadow.camera,{left:-23,right:23,top:23,bottom:-23,near:.1,far:75});sun.shadow.mapSize.set(1536,1536);sun.shadow.normalBias=.035;
+ render.shadowMap.enabled=true;render.shadowMap.autoUpdate=false;render.shadowMap.type=T.PCFSoftShadowMap;sun.castShadow=true;
+ Object.assign(sun.shadow.camera,{left:-23,right:23,top:23,bottom:-23,near:.1,far:75});sun.shadow.mapSize.set(1024,1024);sun.shadow.normalBias=.035;
  const white=0xfff5df,blue=0x264459,glass=0x446978,orange=0xff5421,green=0x319872,dark=0x213942,gold=0xffb535;
  const cube=new T.BoxGeometry(),mats=new Map(),cyls=new Map(),trees=[],wheels=[],sites=[],spots=[],buoys=[],clouds=[];
  const group=(parent,x=0,y=0,z=0)=>{let g=new T.Group();parent.add(g);g.position.set(x,y,z);return g};
@@ -108,7 +109,7 @@ function build(){
  const terrain=group(scene),sea=group(scene);
  let w,h,mobile,closest=-1,frame=0,last=0,velocity=new T.Vector2(),heading=-.6,viewW,viewH;
  function clear(g){for(const m of [...g.children])g.remove(m)}
- function reset(){car.position.set(mobile?0:-4.5,.05,mobile?4.4:0);velocity.set(0,0);heading=car.rotation.y=-.6;keys.clear()}
+ function reset(){render.shadowMap.needsUpdate=true;car.position.set(mobile?0:-4.5,.05,mobile?4.4:0);velocity.set(0,0);heading=car.rotation.y=-.6;keys.clear()}
  reset();$('#homeCar').onclick=reset;
  function resize(){
   const W=world.clientWidth,H=world.clientHeight;if(!W||!H)return;
@@ -138,7 +139,7 @@ function build(){
    tube(sea,orange,x,-1.12,z,.21,.66,.4);tube(sea,white,x,-1.01,z,.16,.13);
    mesh(sea,new T.TorusGeometry(.47,.035,6,20),white,x,-1.41,z).rotation.x=Math.PI/2
   }
-  reset();paint(0);
+  reset();drive(0);render.shadowMap.needsUpdate=true;paint(0);
  }
  function paint(t){render.render(scene,cam)}
  function drive(dt){
@@ -151,11 +152,12 @@ function build(){
   let a=p.x+velocity.x*dt,b=p.z+velocity.y*dt;
   if(free(a,p.z))p.x=a;if(free(p.x,b))p.z=b;
   for(let wheel of wheels)wheel.rotation.x-=velocity.length()*dt*3;
+  const width=world.clientWidth,height=world.clientHeight;
   const screen=p.clone().project(cam);
   pins.forEach(pin=>{
-   const dx=Math.abs(parseFloat(pin.style.left)/100-(screen.x+1)/2)*world.clientWidth;
-   const dy=Math.abs(parseFloat(pin.style.top)/100-(1-screen.y)/2)*world.clientHeight;
-   pin.style.opacity=dx<world.clientWidth/viewW+38&&dy<world.clientWidth/viewW+15?'.12':'1';
+   const dx=Math.abs(parseFloat(pin.style.left)/100-(screen.x+1)/2)*width;
+   const dy=Math.abs(parseFloat(pin.style.top)/100-(1-screen.y)/2)*height;
+   pin.style.opacity=dx<width/viewW+38&&dy<width/viewW+15?'.12':'1';
   });
   let near=-1,min=5.05;
   spots.forEach((q,i)=>{let d=Math.hypot(q.x-p.x,q.z-p.z);if(d<min){min=d;near=i}});
@@ -169,10 +171,18 @@ function build(){
  const ray=new T.Raycaster();
  function hit(e){ray.setFromCamera({x:e.clientX/world.clientWidth*2-1,y:1-e.clientY/world.clientHeight*2},cam);let m=ray.intersectObjects(sites,true)[0]?.object;while(m&&m.userData.site===undefined)m=m.parent;return m?.userData.site}
  render.domElement.onclick=e=>{let i=hit(e);if(i!==undefined)openInfo(i)};
- render.domElement.onpointermove=e=>render.domElement.style.cursor=hit(e)===undefined?'default':'pointer';
+ let pointer;
+ render.domElement.onpointermove=e=>{pointer=e};
  function tick(t){
-  frame=0;if(!running)return;if(!keys.size&&velocity.length()<.01&&t-last<33){frame=requestAnimationFrame(tick);return}let dt=Math.min(.04,(t-last)/1000);last=t;
-  if(!panel.open){drive(dt);if(!reduced){buoys.forEach((b,i)=>{b.rotation.z=Math.sin(t*.0018+i)*.065;b.position.y=-1.32+.07*Math.sin(t*.002+i)});pivot.rotation.y=Math.sin(t*.0005)*.85;orbit.rotation.y=t*.0007}paint(t)}
+  frame=0;if(!running)return;
+  if(pointer){render.domElement.style.cursor=hit(pointer)===undefined?'default':'pointer';pointer=null}
+  const moving=keys.size>0||velocity.length()>=.01;
+  if(panel.open||(!moving&&t-last<32)){frame=requestAnimationFrame(tick);return}let dt=Math.min(.04,(t-last)/1000);last=t;
+  if(moving||render.shadowMap.needsUpdate){
+   drive(dt);render.shadowMap.needsUpdate=true;
+  }
+  if(!reduced||render.shadowMap.needsUpdate){
+   if(!reduced){buoys.forEach((b,i)=>{b.rotation.z=Math.sin(t*.0018+i)*.065;b.position.y=-1.32+.07*Math.sin(t*.002+i)});pivot.rotation.y=Math.sin(t*.0005)*.85;orbit.rotation.y=t*.0007}paint(t)}
   frame=requestAnimationFrame(tick)
  }
  addEventListener('resize',()=>{if(running)resize()});
